@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chatbot Landing Page</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!--Chat Header IA -->
+    <div class="chat-container">
+      <div class="chat-header">
+        <h1>ChatBot IA</h1>
+        <div class="status" id="statusText">Prêt à discuter</div>
+      </div>
+      <!--Chat Message IA -->
+      <div class="chat-messages" id="chatMessages">
+        <div class="message bot">
+          <div class="message-content">
+            Bonjour ! je suis votre assistant IA, comment puis je vous aidez ?
+          </div>
+        </div>
+        <div class="typing-indicator" id="typingIndicator">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </div>
+      <!--Interaction avec IA -->
+      <div class="chat-input-container">
+        <input
+          type="text"
+          id="userInput"
+          placeholder="Tapez votre message..."
+          autocomplete="off"
+        />
+        <button id="sendBtn">Envoyer</button>
+      </div>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>
