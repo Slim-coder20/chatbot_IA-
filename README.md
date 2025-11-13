@@ -30,7 +30,8 @@ chatbot/
 ├── index.html      # Structure HTML de l'application
 ├── style.css       # Styles et animations CSS
 ├── script.js       # Logique JavaScript et intégration API
-└── README.md       # Documentation du projet
+├── README.md       # Documentation du projet
+└── .gitignore      # Fichiers à ignorer par Git
 ```
 
 ## 🚀 Installation et utilisation
@@ -46,13 +47,21 @@ chatbot/
 
 2. **Configurer la clé API OpenAI**
    
-   Ouvrez le fichier `script.js` et remplacez la valeur de `OPENAI_API_KEY` par votre propre clé API :
+   **Étape importante** : Vous devez configurer votre clé API avant d'utiliser l'application.
+   
+   - Obtenez votre clé API sur [OpenAI Platform](https://platform.openai.com/api-keys)
+   - Ouvrez le fichier `script.js`
+   - Trouvez la ligne avec `const OPENAI_API_KEY = "VOTRE_CLE_API_ICI";`
+   - Remplacez `"VOTRE_CLE_API_ICI"` par votre vraie clé API :
    
    ```javascript
-   const OPENAI_API_KEY = "votre-clé-api-ici";
+   const OPENAI_API_KEY = "sk-proj-votre-vraie-clé-api-ici";
    ```
    
-   > ⚠️ **Important** : En production, ne stockez jamais votre clé API directement dans le code. Utilisez des variables d'environnement ou un serveur backend.
+   > ⚠️ **Sécurité importante** : 
+   > - Ne partagez jamais votre clé API publiquement
+   > - Ne commitez jamais votre clé API dans Git (elle est déjà remplacée par un placeholder)
+   > - En production, utilisez des variables d'environnement ou un serveur backend
 
 3. **Ouvrir l'application**
    
