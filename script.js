@@ -1,11 +1,20 @@
 // ============================================
 // CONFIGURATION DE L'API OPENAI
 // ============================================
-// On récupère et stocke la clé API d'OpenAI
-// Cette clé est nécessaire pour authentifier les requêtes vers l'API OpenAI
-// ATTENTION: Remplacez "VOTRE_CLE_API_ICI" par votre vraie clé API OpenAI
+// La clé API est chargée depuis le fichier config.js (non versionné)
+// Le fichier config.js doit être créé à partir de config.js.example
+// ATTENTION: Assurez-vous que config.js existe et contient votre clé API valide
 // Pour obtenir une clé API : https://platform.openai.com/api-keys
-const OPENAI_API_KEY = "VOTRE_CLE_API_ICI";
+
+// Vérification que le fichier config.js a été chargé
+if (typeof CONFIG === 'undefined' || !CONFIG.OPENAI_API_KEY || CONFIG.OPENAI_API_KEY === "VOTRE_CLE_API_ICI") {
+  console.error('❌ Erreur: Le fichier config.js est manquant ou la clé API n\'est pas configurée.');
+  console.error('📝 Instructions: Copiez config.js.example en config.js et configurez votre clé API.');
+  alert('Erreur de configuration: Veuillez configurer votre clé API dans le fichier config.js');
+}
+
+// Récupération de la clé API depuis le fichier de configuration
+const OPENAI_API_KEY = CONFIG?.OPENAI_API_KEY || "VOTRE_CLE_API_ICI";
 
 // ============================================
 // RÉCUPÉRATION DES ÉLÉMENTS DU DOM

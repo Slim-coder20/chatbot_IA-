@@ -3,6 +3,7 @@
 .env.local
 *.key
 *.pem
+config.js
 
 # Fichiers système
 .DS_Store

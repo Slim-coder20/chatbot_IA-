@@ -27,11 +27,13 @@ Cette application est un chatbot web moderne qui permet aux utilisateurs d'avoir
 
 ```
 chatbot/
-├── index.html      # Structure HTML de l'application
-├── style.css       # Styles et animations CSS
-├── script.js       # Logique JavaScript et intégration API
-├── README.md       # Documentation du projet
-└── .gitignore      # Fichiers à ignorer par Git
+├── index.html          # Structure HTML de l'application
+├── style.css           # Styles et animations CSS
+├── script.js           # Logique JavaScript et intégration API
+├── config.js.example   # Template de configuration (à copier en config.js)
+├── config.js           # Configuration avec clé API (non versionné, à créer)
+├── README.md           # Documentation du projet
+└── .gitignore          # Fichiers à ignorer par Git
 ```
 
 ## 🚀 Installation et utilisation
@@ -50,18 +52,28 @@ chatbot/
    **Étape importante** : Vous devez configurer votre clé API avant d'utiliser l'application.
    
    - Obtenez votre clé API sur [OpenAI Platform](https://platform.openai.com/api-keys)
-   - Ouvrez le fichier `script.js`
-   - Trouvez la ligne avec `const OPENAI_API_KEY = "VOTRE_CLE_API_ICI";`
+   - **Copiez le fichier template** : `config.js.example` en `config.js`
+     ```bash
+     cp config.js.example config.js
+     ```
+   - Ouvrez le fichier `config.js` (ce fichier n'est PAS versionné dans Git)
    - Remplacez `"VOTRE_CLE_API_ICI"` par votre vraie clé API :
    
    ```javascript
-   const OPENAI_API_KEY = "sk-proj-votre-vraie-clé-api-ici";
+   const CONFIG = {
+     OPENAI_API_KEY: "sk-proj-votre-vraie-clé-api-ici"
+   };
    ```
    
+   > ✅ **Avantages de cette méthode** :
+   > - Le fichier `config.js` est dans `.gitignore` et ne sera jamais commité
+   > - Votre clé API reste privée et sécurisée
+   > - Facile à configurer sans modifier le code principal
+   > 
    > ⚠️ **Sécurité importante** : 
    > - Ne partagez jamais votre clé API publiquement
-   > - Ne commitez jamais votre clé API dans Git (elle est déjà remplacée par un placeholder)
-   > - En production, utilisez des variables d'environnement ou un serveur backend
+   > - Ne commitez jamais le fichier `config.js` (il est déjà dans `.gitignore`)
+   > - En production, utilisez un serveur backend pour gérer l'API
 
 3. **Ouvrir l'application**
    
