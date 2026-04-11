@@ -7,10 +7,20 @@
 // Pour obtenir une clé API : https://platform.openai.com/api-keys
 
 // Vérification que le fichier config.js a été chargé
-if (typeof CONFIG === 'undefined' || !CONFIG.OPENAI_API_KEY || CONFIG.OPENAI_API_KEY === "VOTRE_CLE_API_ICI") {
-  console.error('❌ Erreur: Le fichier config.js est manquant ou la clé API n\'est pas configurée.');
-  console.error('📝 Instructions: Copiez config.js.example en config.js et configurez votre clé API.');
-  alert('Erreur de configuration: Veuillez configurer votre clé API dans le fichier config.js');
+if (
+  typeof CONFIG === "undefined" ||
+  !CONFIG.OPENAI_API_KEY ||
+  CONFIG.OPENAI_API_KEY === "VOTRE_CLE_API_ICI"
+) {
+  console.error(
+    "❌ Erreur: Le fichier config.js est manquant ou la clé API n'est pas configurée."
+  );
+  console.error(
+    "📝 Instructions: Copiez config.js.example en config.js et configurez votre clé API."
+  );
+  alert(
+    "Erreur de configuration: Veuillez configurer votre clé API dans le fichier config.js"
+  );
 }
 
 // Récupération de la clé API depuis le fichier de configuration
