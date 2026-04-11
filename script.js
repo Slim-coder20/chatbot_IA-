@@ -1,30 +1,8 @@
 // ============================================
-// CONFIGURATION DE L'API OPENAI
+// API CHAT (production)
 // ============================================
-// La clé API est chargée depuis le fichier config.js (non versionné)
-// Le fichier config.js doit être créé à partir de config.js.example
-// ATTENTION: Assurez-vous que config.js existe et contient votre clé API valide
-// Pour obtenir une clé API : https://platform.openai.com/api-keys
-
-// Vérification que le fichier config.js a été chargé
-if (
-  typeof CONFIG === "undefined" ||
-  !CONFIG.OPENAI_API_KEY ||
-  CONFIG.OPENAI_API_KEY === "VOTRE_CLE_API_ICI"
-) {
-  console.error(
-    "❌ Erreur: Le fichier config.js est manquant ou la clé API n'est pas configurée."
-  );
-  console.error(
-    "📝 Instructions: Copiez config.js.example en config.js et configurez votre clé API."
-  );
-  alert(
-    "Erreur de configuration: Veuillez configurer votre clé API dans le fichier config.js"
-  );
-}
-
-// Récupération de la clé API depuis le fichier de configuration
-const OPENAI_API_KEY = CONFIG?.OPENAI_API_KEY || "VOTRE_CLE_API_ICI";
+// Les requêtes passent par /api/chat sur Vercel : la clé OpenAI reste côté serveur.
+// En local : lancez `npx vercel dev` à la racine du projet (pas file://).
 
 // ============================================
 // RÉCUPÉRATION DES ÉLÉMENTS DU DOM
@@ -124,57 +102,58 @@ function hideTyping() {
  * @returns {Promise<string>} - La réponse générée par l'IA
  */
 async function callGPT4o(message) {
-  // Ajout du message de l'utilisateur à l'historique de conversation
-  // Le format correspond à ce qu'attend l'API OpenAI
   conversationHistory.push({
-    role: "user", // Rôle: utilisateur
-    content: message, // Contenu du message
+    role: "user",
+    content: message,
   });
 
-  // Envoi de la requête HTTP POST à l'API OpenAI
-  const response = await fetch("https://api.openai.com/v1/chat/completions", {
-    method: "POST", // Méthode HTTP POST pour envoyer des données
-    headers: {
-      "Content-Type": "application/json", // Type de contenu envoyé (JSON)
-      Authorization: `Bearer ${OPENAI_API_KEY}`, // Authentification avec la clé API
-    },
-    body: JSON.stringify({
-      // Corps de la requête au format JSON
-      model: "gpt-4o", // Modèle d'IA à utiliser (GPT-4o)
-      messages: conversationHistory, // Historique complet de la conversation
-      temperature: 0.7, // Niveau de créativité (0 = déterministe, 1 = très créatif)
-      max_tokens: 1000, // Nombre maximum de tokens dans la réponse
-    }),
-  });
+  let ok = false;
+  try {
+    const response = await fetch("/api/chat", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        messages: conversationHistory,
+      }),
+    });
 
-  // Vérification si la requête a échoué
-  if (!response.ok) {
-    // Récupération des détails de l'erreur depuis la réponse de l'API
-    const errorData = await response.json();
-    // Lancement d'une exception avec le message d'erreur
-    throw new Error(errorData.error?.message || "Erreur API OpenAI");
+    let data = {};
+    try {
+      data = await response.json();
+    } catch {
+      data = {};
+    }
+
+    if (!response.ok) {
+      throw new Error(data.error || "Erreur API");
+    }
+
+    const assistantMessage = data.content;
+    if (!assistantMessage) {
+      throw new Error("Réponse vide du serveur");
+    }
+
+    conversationHistory.push({
+      role: "assistant",
+      content: assistantMessage,
+    });
+
+    if (conversationHistory.length > 20) {
+      conversationHistory = conversationHistory.slice(-20);
+    }
+
+    ok = true;
+    return assistantMessage;
+  } finally {
+    if (!ok) {
+      const last = conversationHistory[conversationHistory.length - 1];
+      if (last && last.role === "user" && last.content === message) {
+        conversationHistory.pop();
+      }
+    }
   }
-
-  // Récupération des données de la réponse au format JSON
-  const data = await response.json();
-  // Extraction du contenu de la réponse de l'assistant
-  const assistantMessage = data.choices[0].message.content;
-
-  // Ajout de la réponse de l'assistant à l'historique de conversation
-  // Cela permet de maintenir le contexte pour les prochaines interactions
-  conversationHistory.push({
-    role: "assistant", // Rôle: assistant (l'IA)
-    content: assistantMessage, // Contenu de la réponse
-  });
-
-  // Limitation de l'historique à 20 messages pour éviter d'envoyer trop de données
-  // On garde seulement les 20 derniers messages (les plus récents)
-  if (conversationHistory.length > 20) {
-    conversationHistory = conversationHistory.slice(-20);
-  }
-
-  // Retour de la réponse de l'assistant
-  return assistantMessage;
 }
 
 // ============================================
